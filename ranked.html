@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#121514">
   <link rel="icon" href="data:,">
   <title>Camera Heat · כי אתה מצלם</title>
-  <script type="module" crossorigin src="./assets/ranked-DwECoMnZ.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/style-BkBh75oB.js">
+  <script type="module" crossorigin src="./assets/ranked-CA-yWzs6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/style-BoSAcqyt.js">
   <link rel="stylesheet" crossorigin href="./assets/style-BUkblGFZ.css">
-  <link rel="stylesheet" crossorigin href="./assets/ranked-BYav0Ycn.css">
+  <link rel="stylesheet" crossorigin href="./assets/ranked-XxAoeTh3.css">
 </head>
 <body>
   <main class="shell">
@@ -20,6 +20,7 @@
     <section id="heat-view" class="view heat-view" aria-label="תצוגת המצלמה">
       <div id="heat-scene" class="scene"></div>
       <div class="vignette"></div>
+      <div id="heat-impact" class="heat-impact" aria-hidden="true"></div>
       <div id="heat-hud" class="hud heat-hud" hidden>
         <div class="meter">
           <div class="live">התמונה הטובה ביותר <b id="heat-best">0</b></div>
@@ -48,7 +49,13 @@
         <div class="intro-copy">
           <h1>כי אתה<br><em>מצלם.</em></h1>
           <p>אפל אוכל תפוח במטבח. הצץ מעבר לדלת, צלם בקליק ושמור את התמונה ליד היציאה.</p>
-          <button id="heat-start" class="primary" type="button" disabled>טוען מצלמה…</button>
+          <form id="heat-entry">
+            <label for="heat-nickname">השם שלך בלוח התוצאות</label>
+            <div class="heat-form-row">
+              <input id="heat-nickname" maxlength="24" required autocomplete="nickname" placeholder="שם או כינוי">
+              <button id="heat-start" class="primary" type="submit" disabled>טוען מצלמה…</button>
+            </div>
+          </form>
           <p id="board-status" class="heat-note" role="status"></p>
         </div>
       </div>
@@ -64,12 +71,11 @@
         <div class="intro-copy">
           <h2 id="heat-result"></h2>
           <p id="heat-detail"></p>
-          <form id="heat-submit" hidden>
-            <label for="heat-nickname">כינוי בלוח התוצאות</label>
-            <div class="heat-form-row"><input id="heat-nickname" maxlength="24" required autocomplete="nickname" placeholder="כינוי"><button class="primary" type="submit">פרסם ניקוד</button></div>
-          </form>
           <p id="heat-submit-status" role="status"></p>
-          <button id="heat-retry" class="small" type="button">נסה שוב</button>
+          <div class="heat-form-row">
+            <button id="heat-retry" class="small" type="button">נסה שוב</button>
+            <button id="heat-change-name" class="small" type="button">שנה שם</button>
+          </div>
         </div>
       </div>
     </section>
