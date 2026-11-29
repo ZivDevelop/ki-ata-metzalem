@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121514">
+    <link rel="icon" href="data:,">
+    <title>כי אתה מצלם</title>
+    <script type="module" crossorigin src="./assets/index-Ce-yx-TC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BbixMN-a.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="mast">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span> כי אתה מצלם</div>
+        <button id="mute" class="small" type="button" aria-pressed="false">השתק</button>
+      </header>
+
+      <section id="view" class="view" aria-label="תצוגת המצלמה">
+        <div id="scene" class="scene"></div>
+        <div class="vignette"></div>
+        <div id="hud" class="hud" hidden>
+          <div class="meter">
+            <div class="live"><span></span> <b id="room">הסלון</b></div>
+            <div id="timer" class="timer" dir="ltr">02:05</div>
+            <div class="count"><bdi dir="ltr"><b id="score">0</b> / 6</bdi> תמונות</div>
+          </div>
+          <div id="room-progress" class="room-progress" aria-label="תמונות לפי חדר"></div>
+          <div class="frame" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><span>+</span>
+          </div>
+          <div class="stamina" aria-label="כוח ריצה"><i id="stamina"></i></div>
+          <div id="hint" class="hint" role="status"></div>
+        </div>
+        <div id="pause" class="pause" hidden>
+          <button id="resume" class="primary" type="button">המשך</button>
+        </div>
+        <div id="flash" class="flash"></div>
+        <div id="caption" class="caption" aria-live="polite" hidden></div>
+
+        <div id="intro" class="intro">
+          <div class="intro-copy">
+            <h1>כי אתה<br><em>מצלם.</em></h1>
+            <p>יש לך 2:05 לצלם את אפל שש פעמים, לפחות פעם בכל חדר.</p>
+            <button id="start" class="primary" type="button" disabled>טוען מצלמה…</button>
+          </div>
+        </div>
+        <div id="end" class="end" hidden>
+          <div class="intro-copy">
+            <h2 id="result"></h2>
+            <p id="result-detail"></p>
+            <button id="restart" class="primary" type="button">מרדף חדש</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="chase-controls" class="controls" aria-label="מקשי המרדף">
+        <span><kbd>W A S D</kbd> תנועה</span>
+        <span>עכבר לכיוון</span>
+        <span><kbd>Shift</kbd> ספרינט</span>
+        <span><kbd>Space</kbd> או קליק לצילום</span>
+        <span><kbd>Esc</kbd> השהיה</span>
+      </section>
+      <section id="touch-controls" class="touch-controls" aria-label="מקשי מגע">
+        <div class="dpad" dir="ltr" aria-label="תנועה">
+          <button data-move="KeyW" aria-label="קדימה">↑</button>
+          <button data-move="KeyA" aria-label="שמאלה">←</button>
+          <button data-move="KeyS" aria-label="אחורה">↓</button>
+          <button data-move="KeyD" aria-label="ימינה">→</button>
+        </div>
+        <div class="touch-actions">
+          <button id="touch-shoot" type="button">צילום</button>
+          <button id="touch-sprint" type="button" aria-pressed="false">ספרינט</button>
+          <button id="touch-pause" type="button" aria-label="השהיה">Ⅱ</button>
+        </div>
+        <span class="touch-hint">גרור על המסך כדי לכוון</span>
+      </section>
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-head"><h2 id="gallery-title">האלבום</h2><span id="shots-label">0 צילומים</span></div>
+        <div id="photos" class="photos"><p id="empty">התמונות מהסיבוב יופיעו כאן.</p></div>
+      </section>
+    </main>
+  </body>
+</html>
