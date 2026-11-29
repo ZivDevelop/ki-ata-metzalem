@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#121514">
   <link rel="icon" href="data:,">
   <title>Camera Heat · כי אתה מצלם</title>
-  <script type="module" crossorigin src="./assets/ranked-DjRIJZgm.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/style-Cv3QO_w_.js">
+  <script type="module" crossorigin src="./assets/ranked-3OumVMbs.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/style-DmSKGGTa.js">
   <link rel="stylesheet" crossorigin href="./assets/style-BUkblGFZ.css">
-  <link rel="stylesheet" crossorigin href="./assets/ranked-CYasAg8B.css">
+  <link rel="stylesheet" crossorigin href="./assets/ranked-DJsIu9SI.css">
 </head>
 <body>
   <main class="shell">
@@ -17,14 +17,14 @@
       <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span> Camera Heat</div>
       <div class="heat-nav"><a class="small" href="./">מרדף רגיל</a><button id="heat-mute" class="small" type="button" aria-pressed="false">השתק</button></div>
     </header>
-    <section class="view heat-view" aria-label="תצוגת המצלמה">
+    <section id="heat-view" class="view heat-view" aria-label="תצוגת המצלמה">
       <div id="heat-scene" class="scene"></div>
       <div class="vignette"></div>
       <div id="heat-hud" class="hud heat-hud" hidden>
         <div class="meter">
-          <div class="live">הטייק הטוב ביותר <b id="heat-best">0</b></div>
+          <div class="live">התמונה הטובה ביותר <b id="heat-best">0</b></div>
           <div id="heat-clock" class="timer" dir="ltr">01:18</div>
-          <div class="count" id="heat-film-status">בהמתנה</div>
+          <div class="count" id="heat-shutter-status">מצלמה מוכנה</div>
         </div>
         <div class="heat-gauges">
           <label>חשיפה <progress id="exposure" value="0" max="1"></progress></label>
@@ -34,10 +34,11 @@
         <div id="heat-hint" class="hint" role="status"></div>
       </div>
       <div id="heat-caption" class="caption" aria-live="polite" hidden></div>
+      <div id="heat-flash" class="flash" aria-hidden="true"></div>
       <div id="heat-intro" class="intro heat-panel">
         <div class="intro-copy">
           <h1>כי אתה<br><em>מצלם.</em></h1>
-          <p>אפל במטבח. התקרב בשקט, תפוס את הפנים שלו בטייק אחד טוב ושמור אותו ליד דלת היציאה.</p>
+          <p>אפל אוכל תפוח במטבח. הצץ מעבר לדלת, צלם בקליק ושמור את התמונה ליד היציאה.</p>
           <button id="heat-start" class="primary" type="button" disabled>טוען מצלמה…</button>
           <p id="board-status" class="heat-note" role="status"></p>
         </div>
@@ -52,26 +53,26 @@
             <div class="heat-form-row"><input id="heat-nickname" maxlength="24" required autocomplete="nickname" placeholder="כינוי"><button class="primary" type="submit">פרסם ניקוד</button></div>
           </form>
           <p id="heat-submit-status" role="status"></p>
-          <button id="heat-retry" class="small" type="button">עוד טייק</button>
+          <button id="heat-retry" class="small" type="button">נסה שוב</button>
         </div>
       </div>
     </section>
     <section class="controls" aria-label="מקשים">
       <span><kbd>W A S D</kbd> תנועה</span><span>עכבר לכיוון</span><span><kbd>Shift</kbd> התגנבות</span>
-      <span><kbd>Q E</kbd> הטיית המצלמה</span><span><kbd>Space</kbd> להחזיק לצילום</span><span><kbd>F</kbd> לשמור בדלת</span>
+      <span><kbd>Q E</kbd> הטיית המצלמה</span><span><kbd>Space</kbd> או קליק לצילום</span><span><kbd>F</kbd> לשמור בדלת</span>
     </section>
     <section id="heat-touch" class="touch-controls" aria-label="מקשי מגע">
       <div class="dpad" dir="ltr"><button data-held="forward" aria-label="קדימה">↑</button><button data-held="left" aria-label="שמאלה">←</button><button data-held="back" aria-label="אחורה">↓</button><button data-held="right" aria-label="ימינה">→</button></div>
       <div class="touch-actions">
         <button data-held="leanLeft" aria-label="הטה שמאלה">↶</button><button data-held="leanRight" aria-label="הטה ימינה">↷</button>
-        <button id="heat-quiet" type="button" aria-pressed="true">שקט</button><button data-held="film" type="button" class="heat-rec">הקלט</button>
+        <button id="heat-quiet" type="button" aria-pressed="true">שקט</button><button id="heat-shoot" type="button" class="heat-rec">צלם</button>
         <button data-held="bank" type="button">שמור</button><button id="heat-touch-pause" aria-label="השהיה" type="button">Ⅱ</button>
       </div>
-      <span class="touch-hint">גרור על התצוגה כדי לכוון. החזק ״הקלט״ לטייק מלא.</span>
+      <span class="touch-hint">גרור על התצוגה כדי לכוון. הקש ״צלם״ לצילום.</span>
     </section>
     <section id="heat-take" class="heat-board" hidden aria-labelledby="heat-take-title">
-      <div class="gallery-head"><h2 id="heat-take-title">הטייק ששמרת</h2><a id="heat-download" class="small" download>הורד</a></div>
-      <video id="heat-video" controls playsinline muted preload="metadata"></video>
+      <div class="gallery-head"><h2 id="heat-take-title">התמונה ששמרת</h2><a id="heat-download" class="small" download="camera-heat.jpg">הורד</a></div>
+      <img id="heat-photo" alt="התמונה הטובה ביותר ששמרת במשחק">
     </section>
     <section class="heat-board" aria-labelledby="heat-board-title">
       <div class="gallery-head"><h2 id="heat-board-title">לוח יומי</h2><button id="heat-share" type="button" class="small">שתף קישור</button></div>
