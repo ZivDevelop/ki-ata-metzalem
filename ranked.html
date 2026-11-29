@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#121514">
   <link rel="icon" href="data:,">
   <title>Camera Heat · כי אתה מצלם</title>
-  <script type="module" crossorigin src="./assets/ranked-3OumVMbs.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/style-DmSKGGTa.js">
+  <script type="module" crossorigin src="./assets/ranked-DwECoMnZ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/style-BkBh75oB.js">
   <link rel="stylesheet" crossorigin href="./assets/style-BUkblGFZ.css">
-  <link rel="stylesheet" crossorigin href="./assets/ranked-DJsIu9SI.css">
+  <link rel="stylesheet" crossorigin href="./assets/ranked-BYav0Ycn.css">
 </head>
 <body>
   <main class="shell">
@@ -35,12 +35,28 @@
       </div>
       <div id="heat-caption" class="caption" aria-live="polite" hidden></div>
       <div id="heat-flash" class="flash" aria-hidden="true"></div>
+      <div id="road-hud" class="hud heat-hud" hidden>
+        <div class="meter">
+          <div class="live"><strong id="road-speed" dir="ltr">0</strong> קמ״ש</div>
+          <div id="road-clock" class="timer" dir="ltr">00:27</div>
+          <div id="road-bonus" class="count" dir="ltr">+0</div>
+        </div>
+        <div id="road-frame" class="frame" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><span>+</span></div>
+        <div id="road-hint" class="hint" role="status"></div>
+      </div>
       <div id="heat-intro" class="intro heat-panel">
         <div class="intro-copy">
           <h1>כי אתה<br><em>מצלם.</em></h1>
           <p>אפל אוכל תפוח במטבח. הצץ מעבר לדלת, צלם בקליק ושמור את התמונה ליד היציאה.</p>
           <button id="heat-start" class="primary" type="button" disabled>טוען מצלמה…</button>
           <p id="board-status" class="heat-note" role="status"></p>
+        </div>
+      </div>
+      <div id="road-intro" class="intro heat-panel" hidden>
+        <div class="intro-copy">
+          <h1>סע<br><em>לצדו.</em></h1>
+          <p>עקוב אחרי הספורטאז׳ השחורה. השווה מהירות וכוון את המצלמה לחלון שלו לצילום בונוס.</p>
+          <button id="road-start" class="primary" type="button">צא אחריו</button>
         </div>
       </div>
       <div id="heat-pause" class="pause" hidden><button id="heat-resume" class="primary" type="button">המשך</button></div>
@@ -57,9 +73,13 @@
         </div>
       </div>
     </section>
-    <section class="controls" aria-label="מקשים">
+    <section id="house-controls" class="controls" aria-label="מקשי הבית">
       <span><kbd>W A S D</kbd> תנועה</span><span>עכבר לכיוון</span><span><kbd>Shift</kbd> התגנבות</span>
       <span><kbd>Q E</kbd> הטיית המצלמה</span><span><kbd>Space</kbd> או קליק לצילום</span><span><kbd>F</kbd> לשמור בדלת</span>
+    </section>
+    <section id="road-controls" class="controls" aria-label="מקשי הנהיגה" hidden>
+      <span><kbd>W S</kbd> גז ובלם</span><span><kbd>A D</kbd> היגוי</span>
+      <span><kbd>Q E</kbd> מצלמה שמאלה וימינה</span><span><kbd>Space</kbd> או קליק לצילום</span>
     </section>
     <section id="heat-touch" class="touch-controls" aria-label="מקשי מגע">
       <div class="dpad" dir="ltr"><button data-held="forward" aria-label="קדימה">↑</button><button data-held="left" aria-label="שמאלה">←</button><button data-held="back" aria-label="אחורה">↓</button><button data-held="right" aria-label="ימינה">→</button></div>
@@ -68,7 +88,11 @@
         <button id="heat-quiet" type="button" aria-pressed="true">שקט</button><button id="heat-shoot" type="button" class="heat-rec">צלם</button>
         <button data-held="bank" type="button">שמור</button><button id="heat-touch-pause" aria-label="השהיה" type="button">Ⅱ</button>
       </div>
-      <span class="touch-hint">גרור על התצוגה כדי לכוון. הקש ״צלם״ לצילום.</span>
+      <span id="heat-touch-hint" class="touch-hint">גרור על התצוגה כדי לכוון. הקש ״צלם״ לצילום.</span>
+    </section>
+    <section id="road-photo-panel" class="heat-board" hidden aria-labelledby="road-photo-title">
+      <div class="gallery-head"><h2 id="road-photo-title">צילום הבונוס מהכביש</h2><a id="road-download" class="small photo-download" download="camera-heat-road.jpg">הורד</a></div>
+      <img id="road-photo" class="heat-photo" alt="התמונה הטובה ביותר של אפל מהכביש">
     </section>
     <section id="heat-take" class="heat-board" hidden aria-labelledby="heat-take-title">
       <div class="gallery-head"><h2 id="heat-take-title">התמונה ששמרת</h2><a id="heat-download" class="small" download="camera-heat.jpg">הורד</a></div>
